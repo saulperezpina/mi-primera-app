@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculadora Moderna</title>
+
+<style>
+    body {
+        background: linear-gradient(135deg, #1e1e2f, #2c2c54);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .calculator {
+        background: #222;
+        padding: 20px;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        width: 300px;
+    }
+
+    .display {
+        background: #111;
+        color: #0f0;
+        font-size: 2rem;
+        padding: 15px;
+        border-radius: 10px;
+        text-align: right;
+        margin-bottom: 15px;
+        overflow-x: auto;
+    }
+
+    .buttons {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+    }
+
+    button {
+        padding: 15px;
+        font-size: 1.2rem;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    button:hover {
+        transform: scale(1.05);
+    }
+
+    .btn-number {
+        background: #333;
+        color: #fff;
+    }
+
+    .btn-operator {
+        background: #ff9500;
+        color: white;
+    }
+
+    .btn-equal {
+        background: #28a745;
+        color: white;
+        grid-column: span 2;
+    }
+
+    .btn-clear {
+        background: #dc3545;
+        color: white;
+        grid-column: span 2;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+    <div class="display" id="display">0</div>
+
+    <div class="buttons">
+        <button class="btn-clear" onclick="clearDisplay()">C</button>
+        <button class="btn-operator" onclick="append('/')">÷</button>
+        <button class="btn-operator" onclick="append('*')">×</button>
+
+        <button class="btn-number" onclick="append('7')">7</button>
+        <button class="btn-number" onclick="append('8')">8</button>
+        <button class="btn-number" onclick="append('9')">9</button>
+        <button class="btn-operator" onclick="append('-')">−</button>
+
+        <button class="btn-number" onclick="append('4')">4</button>
+        <button class="btn-number" onclick="append('5')">5</button>
+        <button class="btn-number" onclick="append('6')">6</button>
+        <button class="btn-operator" onclick="append('+')">+</button>
+
+        <button class="btn-number" onclick="append('1')">1</button>
+        <button class="btn-number" onclick="append('2')">2</button>
+        <button class="btn-number" onclick="append('3')">3</button>
+        <button class="btn-equal" onclick="calculate()">=</button>
+
+        <button class="btn-number" onclick="append('0')">0</button>
+        <button class="btn-number" onclick="append('.')">.</button>
+    </div>
+</div>
+
+<script>
+    let display = document.getElementById("display");
+
+    function append(value) {
+        if (display.innerText === "0") {
+            display.innerText = value;
+        } else {
+            display.innerText += value;
+        }
+    }
+
+    function clearDisplay() {
+        display.innerText = "0";
+    }
+
+    function calculate() {
+        try {
+            display.innerText = eval(display.innerText);
+        } catch {
+            display.innerText = "Error";
+        }
+    }
+</script>
+
+</body>
+</html>
